@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نظام درجات الطلاب - لجنة الرأفة</title>
+
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+>
+<link rel="stylesheet" href="styl.css">
+</head>
+
+<body class="bg-light">
+  <div class="container py-4 py-md-5">
+    <div class="text-center mb-4">
+      <h1 class="h3 fw-bold">واجهة الطلاب & لجنة الرأفة</h1>
+      <p class="text-muted mb-0">أدخل بيانات الطالب، ثم فعّل لجنة الرأفة للطلاب المتعثرين.</p>
+    </div>
+
+    <div class="row g-3">
+      <!-- ✅ Inputs & Buttons -->
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="h5 fw-bold mb-3">إدخال البيانات</h2>
+
+            <!-- Name (Text) -->
+            <div class="mb-3">
+              <label for="studentName" class="form-label">اسم الطالب</label>
+              <input type="text" id="studentName" class="form-control" placeholder="مثال: أحمد" />
+            </div>
+
+            <!-- Number inputs (3 subjects) -->
+            <div class="mb-3">
+              <label for="grade1" class="form-label">درجة المادة 1</label>
+              <input type="number" id="grade1" class="form-control" min="0" max="100" step="1" />
+            </div>
+
+            <div class="mb-3">
+              <label for="grade2" class="form-label">درجة المادة 2</label>
+              <input type="number" id="grade2" class="form-control" min="0" max="100" step="1" />
+            </div>
+
+            <div class="mb-3">
+              <label for="grade3" class="form-label">درجة المادة 3</label>
+              <input type="number" id="grade3" class="form-control" min="0" max="100" step="1" />
+            </div>
+
+            <!-- Attendance (Number) -->
+            <div class="mb-3">
+              <label for="attendance" class="form-label">نسبة الحضور</label>
+              <input type="number" id="attendance" class="form-control" min="0" max="100" step="1" />
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-grid gap-2 mt-3">
+              <button id="addStudentBtn" class="btn btn-primary">
+                إضافة طالب
+              </button>
+              <button id="activateCommitteeBtn" class="btn btn-warning text-dark">
+                تفعيل لجنة الرأفة
+              </button>
+            </div>
+            <div id="errorBox" class="border rounded bg-white p-2 text-danger d-none" style="min-height: 38px;">
+            </div>
+
+            
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Display Areas -->
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h2 class="h5 fw-bold mb-3">المخرجات</h2>
+
+            <!-- Error messages -->
+            <div class="mb-3">
+              <h3 class="h6 text-danger fw-bold mb-2">رسائل الخطأ</h3>
+              <div id="errorBox" class="border rounded bg-white p-2 text-danger" style="min-height: 38px;">
+                <!-- فارغ في البداية -->
+              </div>
+            </div>
+
+            <!-- Students list -->
+            <div class="mb-3">
+              <h3 class="h6 fw-bold mb-2">قائمة الطلاب</h3>
+              <div id="studentsListBox" class="border rounded bg-white p-2" style="min-height: 80px;">
+                <!-- يتم تعبئته -->
+              </div>
+            </div>
+
+            <!-- Final report -->
+            <div>
+              <h3 class="h6 fw-bold mb-2">التقرير النهائي للجنة الرأفة</h3>
+              <div id="finalReportBox" class="border rounded bg-white p-2" style="min-height: 140px;">
+                <!-- التقرير -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
